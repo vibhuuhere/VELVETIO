@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELVETIO — Your personal style archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11120f;--panel:#191a17;--panel2:#20211d;--line:#30312b;--muted:#92948a;--text:#f1f1e9;--lime:#d5ff72;--lime2:#b8e64c;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
+.shell{display:flex;min-height:100vh;position:relative;z-index:1}.sidebar{width:238px;position:fixed;inset:0 auto 0 0;background:#151612;border-right:1px solid var(--line);padding:27px 17px;display:flex;flex-direction:column;z-index:20}.logo{font:700 25px "Space Grotesk";letter-spacing:-1.8px;padding:0 11px 28px;display:flex;align-items:center;gap:9px}.logo-mark{width:23px;height:23px;border-radius:6px;background:var(--lime);display:grid;place-items:center;color:#10120b;font-size:15px;font-weight:900;transform:rotate(-8deg)}.nav-label{font:11px "DM Mono";letter-spacing:1.4px;color:#696b62;padding:0 12px;margin:16px 0 9px}.nav{display:flex;flex-direction:column;gap:4px}.nav button{border:0;background:transparent;padding:12px 13px;border-radius:11px;text-align:left;color:#a5a69e;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:700;transition:.2s}.nav button:hover{background:#24251f;color:var(--text)}.nav button.active{background:var(--lime);color:#14160e}.nav-icon{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.profile{display:flex;gap:11px;align-items:center;padding:13px 9px;border-top:1px solid var(--line);margin-top:18px}.avatar{width:34px;height:34px;border-radius:50%;background:#34372c;color:var(--lime);display:grid;place-items:center;font-size:12px;font-weight:800}.profile strong{font-size:12px;display:block}.profile small{color:var(--muted);font-size:10px}
+main{margin-left:238px;width:calc(100% - 238px);padding:34px 4.2vw 60px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.crumb{font:11px "DM Mono";color:var(--muted);letter-spacing:1px;text-transform:uppercase}.top-actions{display:flex;gap:10px;align-items:center}.circle-btn{border:1px solid var(--line);background:var(--panel);width:39px;height:39px;border-radius:50%;display:grid;place-items:center;color:#d0d1c8}.pill{border:1px solid var(--line);border-radius:999px;padding:9px 12px;color:var(--muted);font:11px "DM Mono"}.eyebrow{font:11px "DM Mono";letter-spacing:1.5px;color:var(--lime);text-transform:uppercase}.heading{font:700 clamp(34px,4vw,58px) "Space Grotesk";letter-spacing:-2.6px;line-height:1.05;margin:10px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.6}.btn{border:1px solid var(--line);background:var(--panel2);padding:11px 15px;border-radius:10px;font-size:12px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#65685a}.btn-primary{background:var(--lime);color:#15170d;border-color:var(--lime)}.btn-primary:hover{background:#e4ff9b}.btn-small{padding:8px 11px;font-size:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:15px}.grid{display:grid;gap:16px}.dashboard-grid{grid-template-columns:1.35fr .85fr;margin-top:26px}.hero-card{min-height:340px;border-radius:23px;overflow:hidden;position:relative;background:#24251e;border:1px solid #35362d}.hero-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.72;filter:saturate(.75)}.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,9,.93) 0%,rgba(10,12,9,.58) 48%,transparent 100%)}.hero-content{position:relative;padding:32px;max-width:470px}.hero-title{font:700 clamp(37px,4.1vw,64px) "Space Grotesk";letter-spacing:-3px;line-height:.99;margin:15px 0 16px}.hero-title em{font-style:normal;color:var(--lime)}.hero-content p{max-width:300px;color:#c0c1b9;font-size:12px;line-height:1.7}.hero-actions{display:flex;gap:9px;margin-top:23px}.side-card{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:23px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}.weather-row{display:flex;align-items:center;gap:12px}.weather-icon{font-size:31px}.weather-temp{font:600 31px "Space Grotesk"}.stats{grid-template-columns:repeat(3,1fr);margin:17px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.stat-label{color:var(--muted);font:10px "DM Mono";letter-spacing:.7px;text-transform:uppercase}.stat-number{font:600 31px "Space Grotesk";margin-top:8px}.stat-note{font-size:10px;color:var(--lime);margin-top:3px}.section{margin-top:34px}.section-title{font:600 21px "Space Grotesk";letter-spacing:-.6px}.section-sub{font-size:11px;color:var(--muted);margin-top:4px}.items-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}.item-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;position:relative;transition:.22s}.item-card:hover{transform:translateY(-4px);border-color:#55584a}.item-image{height:230px;background:#25261f;position:relative;overflow:hidden}.item-image img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s;filter:saturate(.94) contrast(1.02)}.item-card:hover img{transform:scale(1.04)}.item-image .category-chip{position:absolute;left:10px;top:10px;background:#111b;color:var(--text);font:10px "DM Mono";padding:6px 8px;border-radius:99px;backdrop-filter:blur(10px)}.heart{position:absolute;right:10px;top:10px;border:0;background:#14150fbf;width:31px;height:31px;border-radius:50%;font-size:16px}.heart.fav{color:var(--lime)}.item-info{padding:13px}.item-name{font-weight:800;font-size:12px}.item-meta{font:10px "DM Mono";color:var(--muted);margin-top:5px}.empty{padding:45px 20px;border:1px dashed #484a40;border-radius:16px;text-align:center;color:var(--muted)}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 12px;border-radius:999px;font:11px "DM Mono"}.filter.active{background:var(--lime);color:#15170d;border-color:var(--lime)}.search{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;color:var(--text);min-width:180px;font-size:12px;outline:none}.search:focus{border-color:var(--lime)}.page-header{margin-bottom:26px}.wardrobe-top{display:flex;justify-content:space-between;align-items:end;gap:20px}.builder-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin-top:22px}.builder-preview{background:#20211c;border:1px solid var(--line);border-radius:20px;min-height:500px;position:relative;overflow:hidden;padding:22px}.preview-title{font:11px "DM Mono";color:var(--muted);letter-spacing:1px}.preview-stage{height:390px;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}.preview-piece{width:31%;min-width:100px;max-width:170px;height:210px;object-fit:contain;mix-blend-mode:screen}.preview-placeholder{font:700 40px "Space Grotesk";color:#4b4e41;letter-spacing:-2px;text-align:center}.builder-select{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.select-group{margin-bottom:17px}.select-heading{font:11px "DM Mono";color:var(--muted);margin-bottom:9px;display:flex;justify-content:space-between}.select-list{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.select-item{flex:0 0 100px;border:1px solid var(--line);background:#20211c;border-radius:11px;overflow:hidden;cursor:pointer}.select-item.selected{border:2px solid var(--lime)}.select-item img{height:90px;width:100%;object-fit:cover}.select-item span{display:block;font-size:9px;padding:7px;color:#bbb}.builder-name{width:100%;margin:12px 0 8px}.outfit-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;overflow:hidden}.outfit-img{height:230px;display:flex;align-items:center;justify-content:center;background:#22231e;gap:4px;padding:12px}.outfit-img img{height:100%;width:32%;object-fit:contain;mix-blend-mode:screen}.outfit-body{padding:15px}.outfit-body h3{margin:0;font:600 17px "Space Grotesk"}.outfit-body p{color:var(--muted);font-size:11px}.outfit-actions{display:flex;gap:8px;margin-top:12px}.generator-box{background:linear-gradient(130deg,#24261e,#191a17);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}.control label{font:10px "DM Mono";color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase}.control select{width:100%;background:#12130f;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:10px}.generated{margin-top:22px}.calendar{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.cal-head{text-align:center;font:10px "DM Mono";color:var(--muted);padding:9px}.cal-day{min-height:90px;background:#20211c;border:1px solid #2e3029;border-radius:10px;padding:9px;cursor:pointer;transition:.15s}.cal-day:hover,.cal-day.selected{border-color:var(--lime)}.cal-day.dim{opacity:.35}.cal-day.today{background:#282e1e}.cal-number{font:11px "DM Mono"}.cal-fit{font-size:9px;color:var(--lime);margin-top:7px;line-height:1.3}.calendar-detail{margin-top:16px;background:#20211c;border-radius:13px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.toast{position:fixed;right:25px;bottom:25px;background:var(--lime);color:#11140a;padding:13px 18px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:0 10px 40px #0008;z-index:100;animation:pop .25s}@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}.modal-backdrop{position:fixed;inset:0;background:#000b;backdrop-filter:blur(5px);z-index:50;display:grid;place-items:center;padding:20px}.modal{width:min(480px,100%);background:#1b1c18;border:1px solid #41433a;border-radius:20px;padding:23px;box-shadow:0 30px 100px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font:600 22px "Space Grotesk";margin:0}.close{background:#2b2c26;border:0;border-radius:50%;width:32px;height:32px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font:10px "DM Mono";color:var(--muted);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#11120f;border:1px solid #35372e;color:var(--text);padding:10px;border-radius:9px;outline:none;font-size:12px}.field textarea{resize:vertical}.field.full{grid-column:1/-1}.upload{border:1px dashed #505247;border-radius:12px;padding:17px;text-align:center;color:var(--muted);font-size:11px;cursor:pointer}.upload input{display:none}.page{display:none;animation:fade .25s}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 8px;color:var(--muted);font:9px "DM Mono"}.style-strip{display:flex;gap:10px;overflow:auto;margin-top:14px}.style-tile{min-width:180px;height:130px;border-radius:13px;overflow:hidden;position:relative}.style-tile img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.95)}.style-tile span{position:absolute;bottom:12px;left:12px;font:700 14px "Space Grotesk"}.mobile-menu{display:none}
+@media(max-width:1100px){main{padding:28px 3vw}.items-grid{grid-template-columns:repeat(3,1fr)}.dashboard-grid{grid-template-columns:1fr}.side-card{min-height:220px}.hero-card{min-height:300px}}
+@media(max-width:760px){.sidebar{width:68px;padding:20px 9px}.logo{padding:0 9px 23px;font-size:0}.logo-mark{font-size:15px}.nav-label,.nav button span:not(.nav-icon),.profile div:not(.avatar){display:none}.nav button{justify-content:center;padding:13px}.nav-icon{font-size:18px}.profile{justify-content:center;padding:10px 0}.profile .avatar{width:34px}main{margin-left:68px;width:calc(100% - 68px);padding:23px 16px 45px}.topbar{margin-bottom:22px}.heading{font-size:38px}.dashboard-grid{grid-template-columns:1fr}.hero-card{min-height:340px}.hero-content{padding:24px}.hero-title{font-size:46px}.stats{gap:8px}.stat{padding:12px}.stat-number{font-size:24px}.items-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item-image{height:160px}.builder-layout{grid-template-columns:1fr}.builder-preview{min-height:340px}.preview-stage{height:270px}.preview-piece{height:160px}.generator-box{grid-template-columns:1fr}.cal-day{min-height:65px;padding:6px}.cal-fit{font-size:8px}.wardrobe-top{align-items:flex-start;flex-direction:column}.search{width:100%}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.calendar-detail{align-items:flex-start;flex-direction:column}}
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{
+  --bg:#F4F1EA;--panel:#FCFBF8;--panel2:#EAE4DA;--line:#DED7CC;
+  --muted:#8A8177;--text:#29241F;--lime:#713744;--lime2:#8C4C5B;--radius:14px
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+.sidebar{background:#EEE9E0;border-right:1px solid #DED7CC}
+.logo{font:600 25px 'Playfair Display',serif;letter-spacing:1.4px;color:#29241F}
+.logo-mark{background:#713744;color:#F4F1EA;border-radius:50%;transform:none}
+.nav-label{color:#9A8F83;letter-spacing:1.7px}
+.nav button{color:#776D63;border-radius:8px;font-weight:600}
+.nav button:hover{background:#E3DCD1;color:#29241F}
+.nav button.active{background:#713744;color:#FBF8F2}
+.avatar{background:#713744;color:#F4F1EA}
+.profile strong{color:#29241F}
+.profile small{color:#8A8177}
+main{padding-top:36px}
+.crumb{color:#8A8177;letter-spacing:1.4px}
+.pill{border-color:#DED7CC;color:#8A8177}
+.circle-btn{border-color:#DED7CC;background:#FCFBF8;color:#713744}
+.eyebrow{color:#713744;letter-spacing:2px}
+.heading{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-1.5px;line-height:1.04}
+.section-title{font-family:'Playfair Display',serif;font-weight:500;font-size:24px}
+.sub,.section-sub{color:#81776D}
+.btn{background:#EAE4DA;border-color:#DED7CC;color:#29241F;border-radius:8px;font-weight:600}
+.btn:hover{border-color:#B7A99A;transform:translateY(-1px)}
+.btn-primary{background:#713744;color:#FBF8F2;border-color:#713744}
+.btn-primary:hover{background:#8C4C5B;border-color:#8C4C5B}
+.dashboard-grid{gap:18px}
+.hero-card{border:0;border-radius:14px;background:#493B34}
+.hero-card img{opacity:.84;filter:saturate(.72) brightness(.82)}
+.hero-overlay{background:linear-gradient(90deg,rgba(35,28,24,.84) 0%,rgba(35,28,24,.38) 58%,rgba(35,28,24,.06) 100%)}
+.hero-title{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-1px}
+.hero-title em{color:#E7CBB8}
+.hero-content p{color:#E4DCD3}
+.side-card{background:#FCFBF8;border-color:#DED7CC;border-radius:14px}
+.stats{gap:12px}
+.stat{background:#FCFBF8;border-color:#DED7CC;border-radius:12px}
+.stat-number{font-family:'Playfair Display',serif;font-weight:500}
+.stat-note{color:#713744}
+.items-grid{gap:14px}
+.item-card{background:#FCFBF8;border-color:#E2DBD1;border-radius:12px}
+.item-card:hover{border-color:#BDAFA1;box-shadow:0 12px 28px rgba(49,37,28,.07)}
+.item-image{background:#E7E0D6}
+.item-image img{filter:saturate(.88)}
+.item-image .category-chip{background:rgba(252,251,248,.92);color:#554A41;backdrop-filter:blur(8px)}
+.heart{background:rgba(252,251,248,.92);color:#554A41}
+.heart.fav{color:#713744}
+.item-info{padding:14px}
+.item-name{font-weight:700;color:#29241F}
+.item-meta{color:#8A8177}
+.filters{gap:8px}
+.filter{border-color:#DED7CC;color:#81776D}
+.filter.active{background:#713744;color:#FBF8F2;border-color:#713744}
+.search{background:#FCFBF8;border-color:#DED7CC;color:#29241F}
+.search:focus{border-color:#713744}
+.empty{border-color:#CFC4B7;color:#81776D}
+.builder-preview{background:#E8E1D7;border-color:#DED7CC;border-radius:14px}
+.preview-title{color:#81776D}
+.preview-placeholder{color:#B5A99B}
+.builder-select{background:#FCFBF8;border-color:#DED7CC;border-radius:14px}
+.select-item{background:#EAE4DA;border-color:#DED7CC}
+.select-item.selected{border:2px solid #713744}
+.select-item span{color:#655A50}
+.generator-box{background:linear-gradient(130deg,#E9E2D8,#FCFBF8);border-color:#DED7CC;border-radius:14px}
+.control label{color:#81776D}
+.control select{background:#FCFBF8;border-color:#DED7CC;color:#29241F}
+.outfit-card{background:#FCFBF8;border-color:#DED7CC;border-radius:12px}
+.outfit-img{background:#E7E0D6}
+.outfit-body h3{font-family:'Playfair Display',serif;font-weight:500}
+.outfit-body p{color:#81776D}
+.calendar{background:#FCFBF8;border-color:#DED7CC;border-radius:14px}
+.cal-head{color:#81776D}
+.cal-day{background:#F0EBE3;border-color:#E0D9CF;border-radius:8px}
+.cal-day:hover,.cal-day.selected{border-color:#713744}
+.cal-day.today{background:#E5D8D5}
+.cal-fit{color:#713744}
+.calendar-detail{background:#EAE4DA;border-radius:10px}
+.toast{background:#713744;color:#FBF8F2;box-shadow:0 10px 30px rgba(46,28,24,.16)}
+.modal-backdrop{background:rgba(38,30,25,.4)}
+.modal{background:#FCFBF8;color:#29241F;border-color:#DED7CC}
+.modal-head h2{font-family:'Playfair Display',serif;font-weight:500}
+.field label{color:#81776D}
+.field input,.field select{background:#F4F1EA;border-color:#DED7CC;color:#29241F}
+.upload{border-color:#CFC4B7;color:#81776D}
+@media(max-width:900px){.sidebar{background:#EEE9E0}.nav button.active{background:#713744;color:#FBF8F2}}
+
+</style>
+
+<!-- VELVETIO editorial typography + scroll-reactive visual layer -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F0E8;--panel:#FCFAF6;--panel2:#E9E2D8;--line:#DED6CA;--muted:#82786D;--text:#29231F;--lime:#713744;--lime2:#8C4C5B;--radius:13px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");opacity:.14}
+.ambient-graphic{position:fixed;z-index:0;right:-13vw;top:14vh;width:min(62vw,820px);aspect-ratio:1;border-radius:50%;pointer-events:none;will-change:transform;transition:opacity .3s;opacity:.78}
+.ambient-graphic svg{width:100%;height:100%;overflow:visible}
+.ambient-graphic .orbit{fill:none;stroke:#BDAFA1;stroke-width:1}
+.ambient-graphic .orbit-dash{fill:none;stroke:#713744;stroke-width:1;stroke-dasharray:3 12;opacity:.55}
+.ambient-graphic .orb{fill:#D8C7B9;opacity:.22}
+.ambient-graphic .orb2{fill:#713744;opacity:.07}
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:#713744;z-index:1000;transform-origin:left}
+.sidebar{background:rgba(239,234,225,.86);backdrop-filter:blur(18px);border-color:var(--line)}
+.logo{font-family:'Magari','Bodoni Moda',serif;font-size:27px;font-weight:500;letter-spacing:-1.2px;color:#382A28}
+.logo-mark{background:#713744;color:#F8F4EC;border-radius:3px;transform:rotate(-5deg)}
+.nav-label,.crumb,.eyebrow,.stat-label,.item-meta,.preview-title,.select-heading,.control label,.field label,.cal-head,.cal-number,.tag,.pill{font-family:'DM Mono',monospace}
+.heading,.hero-title,.section-title,.section-sub,.stat-number,.preview-placeholder,.outfit-body h3,.modal-head h2{font-family:'Magari','Bodoni Moda',serif;letter-spacing:-.025em;font-weight:500}
+.heading{font-size:clamp(42px,5.2vw,76px);letter-spacing:-2px;line-height:.98}
+.section-title{font-size:clamp(25px,2.4vw,34px)}
+.hero-title{font-size:clamp(44px,5vw,74px);letter-spacing:-1.8px;line-height:.96}
+.hero-title em{font-family:'Magari','Bodoni Moda',serif;font-style:italic;color:#D9BBAA}
+.eyebrow{letter-spacing:2px;font-size:10px}
+main{position:relative}
+.page.active{animation:pageIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-card{border-radius:4px;min-height:380px;box-shadow:0 20px 55px rgba(47,33,27,.12)}
+.hero-card:after{content:'V';position:absolute;right:6%;bottom:-27%;font:500 310px/1 'Bodoni Moda',serif;color:rgba(255,255,255,.1);pointer-events:none}
+.side-card,.stat,.item-card,.builder-preview,.builder-select,.generator-box,.outfit-card,.calendar{border-radius:4px}
+.btn{border-radius:2px;letter-spacing:.02em}
+.btn-primary{background:#713744;color:#FBF8F2}
+.item-card{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.item-card:hover{transform:translateY(-7px);box-shadow:0 18px 30px rgba(49,37,28,.09)}
+.item-image{background:#E7E0D6}
+.item-name{font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:.01em}
+.item-image .category-chip{font-family:'DM Mono',monospace;border-radius:2px}
+.filter{border-radius:2px}
+.filter.active{background:#713744;color:#fff}
+.stat{background:rgba(252,250,246,.78)}
+.stat-number{font-size:40px}
+.section{position:relative}
+.section:before{content:'';display:block;width:34px;height:1px;background:#B9A89A;margin-bottom:16px;opacity:.75}
+/* scroll reveal: staggered cards and sections */
+.reveal-ready .section,.reveal-ready .stat,.reveal-ready .item-card,.reveal-ready .style-tile{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready .section.is-visible,.reveal-ready .stat.is-visible,.reveal-ready .item-card.is-visible,.reveal-ready .style-tile.is-visible{opacity:1;transform:translateY(0)}
+.reveal-ready .item-card:nth-child(2){transition-delay:.07s}.reveal-ready .item-card:nth-child(3){transition-delay:.14s}.reveal-ready .item-card:nth-child(4){transition-delay:.21s}
+@media(max-width:760px){.ambient-graphic{width:105vw;right:-50vw;top:8vh;opacity:.48}.heading{font-size:43px}.hero-card:after{font-size:200px;bottom:-20%}.hero-card{min-height:360px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/railway-sans" type="text/css">
+<style>
+:root{--bg:#F2E8D8;--panel:#FBF7EF;--panel2:#E6D9C5;--line:#D7C8B3;--muted:#887D6D;--text:#172A43;--lime:#183451;--lime2:#294967;--radius:10px}
+body{background:var(--bg);color:var(--text);font-family:'RailwayRegular','Railway Sans',sans-serif}
+.sidebar{background:rgba(235,222,204,.94);border-color:var(--line)}
+.logo{font-family:'Magari','Bodoni Moda',serif;font-size:32px;font-weight:700;letter-spacing:.3px;color:#172A43}
+.logo-mark{background:#172A43;color:#F2E8D8}
+.nav-label,.crumb,.eyebrow,.stat-label,.item-meta,.preview-title,.select-heading,.control label,.field label,.cal-head,.cal-number,.tag,.pill{font-family:'RailwayRegular','Railway Sans',sans-serif;letter-spacing:.8px}
+.nav button{font-family:'RailwayRegular','Railway Sans',sans-serif;color:#596B7D}
+.nav button:hover{background:#D9CCB8;color:#172A43}
+.nav button.active{background:#172A43;color:#F5EBDD}
+.avatar{background:#172A43;color:#F2E8D8}
+.heading,.hero-title,.section-title,.section-sub,.stat-number,.preview-placeholder,.outfit-body h3,.modal-head h2{font-family:'Magari','Bodoni Moda',serif;font-weight:700;letter-spacing:.01em}
+.heading{font-size:clamp(44px,5.2vw,78px);line-height:1.02;letter-spacing:0}
+.hero-title{font-size:clamp(44px,5vw,76px);line-height:1.02;letter-spacing:0}
+.section-title{font-size:clamp(27px,2.5vw,38px)}
+.eyebrow{color:#294967;letter-spacing:1.8px}
+.hero-card{background:#172A43;box-shadow:0 22px 50px rgba(23,42,67,.14)}
+.hero-card img{filter:saturate(.72) brightness(.74)}
+.hero-overlay{background:linear-gradient(90deg,rgba(15,31,50,.88),rgba(15,31,50,.38) 58%,transparent)}
+.hero-title em{color:#DCC8AC;font-family:'Magari','Bodoni Moda',serif}
+.hero-content p{color:#E6DDCF}
+.hero-card:after{color:rgba(226,213,194,.13)}
+.btn{font-family:'RailwayRegular','Railway Sans',sans-serif;background:#E6D9C5;border-color:#D7C8B3;color:#172A43;border-radius:3px}
+.btn-primary{background:#172A43;color:#F5EBDD;border-color:#172A43}
+.btn-primary:hover{background:#294967;border-color:#294967}
+.circle-btn{background:#FBF7EF;color:#172A43;border-color:#D7C8B3}
+.pill{border-color:#D7C8B3;color:#887D6D}
+.side-card,.stat,.item-card,.builder-preview,.builder-select,.generator-box,.outfit-card,.calendar{background:#FBF7EF;border-color:#D7C8B3}
+.item-image,.outfit-img{background:#E5D8C4}
+.item-image .category-chip,.heart{background:rgba(251,247,239,.94);color:#172A43}
+.heart.fav{color:#294967}
+.stat-number{font-size:42px;color:#172A43}
+.stat-note,.cal-fit{color:#294967}
+.filter{border-color:#D7C8B3;color:#887D6D;font-family:'RailwayRegular','Railway Sans',sans-serif}
+.filter.active{background:#172A43;color:#F5EBDD;border-color:#172A43}
+.search,.control select,.field input,.field select{background:#FBF7EF;border-color:#D7C8B3;color:#172A43}
+.search:focus{border-color:#294967}
+.builder-preview{background:#E7DCCB}
+.preview-placeholder{color:#B3A38D}
+.select-item{background:#E6D9C5;border-color:#D7C8B3}
+.select-item.selected{border:2px solid #172A43}
+.select-item span{color:#596B7D;font-family:'RailwayRegular','Railway Sans',sans-serif}
+.generator-box{background:linear-gradient(130deg,#E5D8C4,#FBF7EF)}
+.cal-day{background:#F1E8DB;border-color:#E0D2BE}
+.cal-day:hover,.cal-day.selected{border-color:#294967}
+.cal-day.today{background:#DFD1BD}
+.calendar-detail{background:#E6D9C5}
+.toast{background:#172A43;color:#F5EBDD}
+.modal-backdrop{background:rgba(23,42,67,.34)}
+.modal{background:#FBF7EF;color:#172A43;border-color:#D7C8B3}
+.close{background:#E6D9C5;color:#172A43}
+.upload{border-color:#BFAF99;color:#887D6D}
+.ambient-graphic .orbit{stroke:#A99A83}
+.ambient-graphic .orbit-dash{stroke:#172A43;opacity:.55}
+.ambient-graphic .orb{fill:#D6C4A9;opacity:.24}
+.ambient-graphic .orb2{fill:#172A43;opacity:.08}
+.ambient-graphic svg circle[fill],.ambient-graphic svg circle[fill="#713744"]{fill:#172A43}
+.scroll-progress{background:#172A43}
+.section:before{background:#A99A83}
+@media(max-width:900px){.sidebar{background:#EBDECC}.nav button.active{background:#172A43;color:#F5EBDD}}
+</style>
+
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="contour-scene" id="contourScene" aria-hidden="true"><svg class="contour-art" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid slice"><path d="M 512.0,361.0 Q 516.1,372.2 514.8,379.7 Q 509.2,384.3 500.0,388.5 Q 487.0,393.9 470.1,400.5 Q 450.5,407.1 430.0,412.7 Q 410.2,416.7 391.3,418.0 Q 373.5,414.9 358.0,405.7 Q 347.6,390.4 343.8,371.7 Q 346.1,353.6 352.0,339.0 Q 359.1,328.6 367.0,321.5 Q 376.1,316.4 386.8,312.1 Q 398.1,307.4 408.9,300.7 Q 419.2,291.8 430.0,282.7 Q 441.4,277.0 452.5,277.6 Q 462.3,285.3 471.2,298.2 Q 480.6,313.9 491.6,330.4 Q 503.1,346.5 512.0,361.0 Z"/>
+<path d="M 533.8,360.9 Q 537.6,376.3 534.4,387.3 Q 525.5,394.5 512.8,400.1 Q 496.3,406.4 475.9,413.6 Q 452.6,420.6 428.4,426.3 Q 405.1,430.1 383.0,431.4 Q 362.2,428.1 344.0,418.1 Q 331.4,401.0 326.7,379.4 Q 329.2,357.6 335.8,339.1 Q 343.4,325.1 351.4,314.5 Q 360.9,306.3 372.8,299.6 Q 386.3,293.5 400.2,286.5 Q 414.0,277.9 428.4,269.0 Q 443.7,263.3 458.8,264.2 Q 472.2,272.6 484.0,286.9 Q 496.0,304.3 509.6,323.2 Q 523.4,342.5 533.8,360.9 Z"/>
+<path d="M 555.7,360.5 Q 559.3,380.1 553.8,394.9 Q 541.6,404.6 525.1,411.7 Q 505.2,418.8 481.5,426.7 Q 454.8,434.3 426.9,440.2 Q 400.0,443.9 374.8,444.8 Q 351.1,441.1 330.3,430.3 Q 315.7,411.5 309.9,387.0 Q 312.4,361.7 319.7,339.5 Q 327.8,321.8 335.8,307.6 Q 345.4,296.1 358.2,286.7 Q 374.1,279.1 391.2,271.9 Q 408.7,263.8 426.9,255.5 Q 446.1,250.1 465.1,251.2 Q 482.2,260.2 497.2,275.6 Q 511.9,294.8 527.9,315.9 Q 543.9,338.3 555.7,360.5 Z"/>
+<path d="M 577.6,359.9 Q 580.8,383.7 573.1,402.2 Q 557.3,414.6 537.0,423.2 Q 513.7,431.1 487.0,439.8 Q 456.9,448.2 425.4,454.5 Q 394.9,458.0 366.5,458.3 Q 340.1,453.8 317.0,442.0 Q 300.4,421.6 293.4,394.6 Q 295.8,366.0 303.6,340.1 Q 312.1,318.7 320.0,300.9 Q 329.5,285.8 343.3,273.6 Q 361.5,264.3 382.1,256.9 Q 403.4,249.6 425.4,242.3 Q 448.4,237.4 471.3,238.7 Q 492.3,248.1 510.7,264.4 Q 528.2,285.1 546.6,308.5 Q 564.6,333.8 577.6,359.9 Z"/>
+<path d="M 599.3,359.1 Q 602.0,387.1 592.0,409.4 Q 572.7,424.4 548.6,434.6 Q 521.9,443.5 492.2,453.2 Q 459.0,462.5 424.0,469.4 Q 389.9,472.6 358.3,471.9 Q 329.4,466.3 304.2,453.3 Q 285.7,431.3 277.4,402.1 Q 279.4,370.3 287.3,340.9 Q 296.0,315.8 303.8,294.3 Q 313.3,275.6 328.0,260.1 Q 348.6,249.0 372.8,241.5 Q 398.2,235.4 424.0,229.4 Q 450.7,225.3 477.7,226.7 Q 502.7,236.2 524.8,253.2 Q 545.1,275.4 565.7,301.0 Q 585.4,329.3 599.3,359.1 Z"/>
+<path d="M 620.7,358.0 Q 622.7,390.1 610.5,416.2 Q 587.7,434.1 559.9,445.9 Q 530.0,456.0 497.5,466.7 Q 461.3,477.3 422.7,484.7 Q 384.8,487.5 350.1,485.6 Q 318.9,478.4 291.8,464.0 Q 271.7,440.6 261.9,409.4 Q 262.9,374.8 270.7,342.0 Q 279.4,313.2 287.2,287.9 Q 296.7,265.3 312.4,246.6 Q 335.5,233.5 363.5,225.9 Q 393.0,221.1 422.7,216.7 Q 453.1,213.5 484.0,215.0 Q 513.3,224.4 539.3,241.9 Q 562.7,265.6 585.2,293.4 Q 606.2,324.6 620.7,358.0 Z"/>
+<path d="M 641.5,356.8 Q 642.8,392.8 628.5,422.7 Q 602.4,443.6 571.0,457.3 Q 538.0,468.6 502.7,480.6 Q 463.6,492.4 421.4,500.6 Q 379.9,502.9 342.1,499.3 Q 308.7,490.2 280.1,474.2 Q 258.3,449.4 246.7,416.4 Q 246.4,379.3 253.5,343.2 Q 262.3,310.7 270.0,281.5 Q 279.8,255.1 296.6,233.0 Q 322.4,217.9 354.2,210.1 Q 387.9,206.8 421.4,204.2 Q 455.6,202.0 490.5,203.5 Q 524.3,212.7 554.4,230.6 Q 580.9,255.6 605.2,285.7 Q 626.9,319.9 641.5,356.8 Z"/>
+<path d="M 661.8,355.5 Q 662.1,395.2 645.9,428.8 Q 616.9,452.9 582.1,468.7 Q 546.0,481.5 508.0,494.9 Q 466.0,508.0 420.3,516.9 Q 375.0,518.5 334.1,513.1 Q 298.9,501.6 268.9,483.8 Q 245.5,457.7 231.9,423.3 Q 229.7,383.8 235.8,344.5 Q 244.3,308.3 252.3,275.3 Q 262.7,245.0 280.8,219.6 Q 309.3,202.3 345.0,194.3 Q 382.9,192.4 420.3,191.8 Q 458.2,190.7 497.2,192.2 Q 535.5,201.0 570.1,219.2 Q 599.7,245.6 625.5,278.1 Q 647.5,315.2 661.8,355.5 Z"/>
+<path d="M 681.2,354.0 Q 680.5,397.2 662.7,434.6 Q 631.1,461.9 593.3,480.3 Q 554.2,494.8 513.5,509.6 Q 468.5,524.1 419.4,533.5 Q 370.3,534.4 326.4,526.7 Q 289.3,512.7 258.2,492.9 Q 233.2,465.5 217.4,429.9 Q 212.7,388.4 217.2,346.0 Q 225.5,306.1 234.0,269.1 Q 245.3,235.1 265.2,206.4 Q 296.4,187.0 335.9,178.6 Q 378.0,177.9 419.4,179.2 Q 460.9,179.4 504.0,181.0 Q 547.1,189.3 586.3,207.7 Q 619.0,235.6 646.0,270.5 Q 667.8,310.5 681.2,354.0 Z"/>
+<path d="M 699.9,352.4 Q 698.1,398.9 678.9,439.9 Q 645.3,470.8 604.7,492.0 Q 562.6,508.5 519.1,524.8 Q 471.2,540.5 418.5,550.4 Q 365.8,550.3 319.0,540.3 Q 280.1,523.4 247.9,501.4 Q 221.4,472.8 203.0,436.2 Q 195.4,393.0 197.9,347.6 Q 205.7,303.9 215.1,263.1 Q 227.9,225.5 249.7,193.6 Q 283.7,171.9 327.0,162.9 Q 373.3,163.4 418.5,166.5 Q 463.8,167.9 511.1,169.6 Q 559.0,177.4 602.9,196.1 Q 638.8,225.6 666.7,263.1 Q 687.7,306.0 699.9,352.4 Z"/>
+<path d="M 717.6,350.8 Q 714.6,400.4 694.6,445.0 Q 659.5,479.6 616.4,503.9 Q 571.4,522.6 525.0,540.5 Q 474.0,557.2 417.9,567.4 Q 361.6,566.3 311.8,553.8 Q 271.3,533.9 238.0,509.5 Q 210.0,479.8 188.6,442.3 Q 177.6,397.5 177.6,349.2 Q 185.0,301.8 195.7,257.2 Q 210.5,216.1 234.6,181.2 Q 271.4,157.4 318.4,147.5 Q 368.7,148.7 417.9,153.4 Q 466.9,156.0 518.4,157.9 Q 571.3,165.5 619.9,184.6 Q 659.0,215.7 687.5,255.8 Q 707.2,301.5 717.6,350.8 Z"/>
+<path d="M 734.5,349.1 Q 730.4,401.5 709.8,449.6 Q 673.8,488.2 628.7,516.1 Q 580.7,537.3 531.1,556.6 Q 476.9,574.1 417.4,584.4 Q 357.6,582.0 304.9,567.0 Q 262.7,544.0 228.4,517.3 Q 198.6,486.4 174.1,448.2 Q 159.2,402.0 156.5,350.9 Q 163.5,299.8 175.8,251.5 Q 193.2,207.2 220.0,169.5 Q 259.6,143.4 310.0,132.3 Q 364.2,133.7 417.4,139.7 Q 470.4,143.6 526.1,145.9 Q 583.8,153.5 637.1,173.1 Q 679.2,206.0 708.1,248.8 Q 726.1,297.3 734.5,349.1 Z"/>
+<path d="M 750.6,347.5 Q 745.3,402.5 724.7,454.0 Q 688.3,496.8 641.4,528.6 Q 590.5,552.5 537.5,573.2 Q 480.0,591.1 417.1,601.1 Q 353.9,597.5 298.4,580.0 Q 254.3,554.0 218.9,524.9 Q 187.2,492.8 159.4,454.0 Q 140.4,406.3 134.6,352.5 Q 141.2,297.7 155.6,245.9 Q 176.1,198.6 205.8,158.4 Q 248.3,130.0 301.8,117.4 Q 359.8,118.5 417.1,125.4 Q 474.1,130.5 534.1,133.5 Q 596.5,141.3 654.4,161.7 Q 699.4,196.5 728.5,242.0 Q 744.5,293.3 750.6,347.5 Z"/>
+<path d="M 766.0,345.9 Q 759.7,403.3 739.4,458.2 Q 703.1,505.3 654.7,541.4 Q 600.8,568.2 544.2,590.1 Q 483.2,608.1 417.0,617.6 Q 350.6,612.6 292.2,592.8 Q 246.1,564.0 209.2,532.4 Q 175.6,499.0 144.2,459.6 Q 120.9,410.6 112.0,354.1 Q 118.3,295.7 135.2,240.5 Q 159.3,190.5 192.3,148.0 Q 237.5,117.4 293.9,102.8 Q 355.6,102.9 417.0,110.2 Q 478.1,116.5 542.4,120.5 Q 609.4,129.1 671.7,150.5 Q 719.4,187.3 748.5,235.6 Q 762.4,289.5 766.0,345.9 Z"/>
+<path d="M 780.9,344.4 Q 773.7,404.0 753.9,462.2 Q 718.2,513.8 668.7,554.4 Q 611.7,584.3 551.1,607.3 Q 486.5,625.0 417.1,633.5 Q 347.6,627.2 286.3,605.4 Q 237.9,574.0 199.3,540.1 Q 163.5,505.3 128.6,465.0 Q 101.0,414.7 88.9,355.6 Q 95.0,293.7 114.6,235.2 Q 142.8,182.8 179.4,138.3 Q 227.2,105.4 286.3,88.4 Q 351.5,86.9 417.1,94.1 Q 482.6,101.5 551.1,107.0 Q 622.4,116.8 688.6,139.7 Q 738.9,178.6 768.0,229.5 Q 779.7,286.0 780.9,344.4 Z"/>
+<path d="M 795.5,343.1 Q 787.4,404.7 768.6,466.1 Q 733.7,522.3 683.2,567.6 Q 623.0,600.6 558.3,624.5 Q 489.9,641.6 417.3,648.9 Q 344.9,641.3 280.7,617.8 Q 229.8,584.1 189.0,548.0 Q 150.7,511.7 112.4,470.4 Q 80.6,418.6 65.5,356.9 Q 71.5,291.8 94.1,230.2 Q 126.7,175.6 167.0,129.2 Q 217.4,94.0 278.9,74.2 Q 347.4,70.4 417.3,77.0 Q 487.3,85.6 560.1,92.9 Q 635.3,104.6 705.1,129.2 Q 757.7,170.4 786.9,223.9 Q 796.6,282.7 795.5,343.1 Z"/>
+<path d="M 810.1,341.9 Q 801.3,405.4 783.4,470.0 Q 749.5,530.8 698.2,580.9 Q 634.7,617.2 565.7,641.8 Q 493.3,657.8 417.8,663.7 Q 342.6,654.9 275.4,630.1 Q 221.4,594.6 178.0,556.4 Q 137.2,518.3 95.6,475.7 Q 60.0,422.3 42.1,358.1 Q 48.0,289.8 73.8,225.4 Q 111.0,168.8 155.1,120.8 Q 208.0,83.2 271.8,60.1 Q 343.5,53.4 417.8,58.9 Q 492.4,68.6 569.3,78.3 Q 648.1,92.5 721.1,119.2 Q 775.8,162.6 805.1,218.6 Q 813.2,279.7 810.1,341.9 Z"/>
+<path d="M 824.8,340.9 Q 815.4,406.3 798.5,474.0 Q 765.7,539.3 713.5,594.3 Q 646.7,633.7 573.1,658.9 Q 496.8,673.6 418.4,677.8 Q 340.6,668.0 270.3,642.4 Q 212.9,605.6 166.3,565.3 Q 122.7,525.2 78.1,480.9 Q 39.1,425.8 18.8,359.1 Q 24.9,287.8 53.8,220.8 Q 95.6,162.5 143.6,112.9 Q 198.9,72.8 264.7,46.1 Q 339.6,35.9 418.4,39.9 Q 497.9,50.6 578.7,63.3 Q 660.7,80.4 736.2,109.8 Q 792.9,155.5 822.7,213.7 Q 829.6,277.0 824.8,340.9 Z"/>
+<path d="M 839.9,340.1 Q 830.1,407.4 814.0,478.0 Q 782.2,547.8 729.2,607.5 Q 659.0,650.1 580.7,675.8 Q 500.4,688.8 419.2,691.3 Q 338.9,680.7 265.3,654.8 Q 204.0,617.0 153.8,574.9 Q 107.2,532.5 59.9,486.1 Q 18.2,429.0 -4.1,359.9 Q 2.3,285.9 34.3,216.4 Q 80.5,156.4 132.4,105.4 Q 190.1,62.7 257.8,32.0 Q 335.8,17.9 419.2,19.9 Q 503.6,31.8 588.3,47.8 Q 672.9,68.6 750.6,101.0 Q 809.0,148.9 839.7,209.2 Q 846.0,274.4 839.9,340.1 Z"/>
+<path d="M 855.7,339.5 Q 845.5,408.7 830.0,482.2 Q 798.9,556.2 744.9,620.5 Q 671.3,666.2 588.4,692.2 Q 504.0,703.6 420.1,704.3 Q 337.4,693.0 260.4,667.3 Q 194.7,629.2 140.3,585.3 Q 90.6,540.2 41.1,491.2 Q -2.5,431.9 -26.3,360.5 Q -19.6,283.9 15.2,212.2 Q 65.6,150.6 121.2,98.1 Q 181.3,52.8 250.9,17.9 Q 332.0,-0.6 420.1,-0.8 Q 509.5,12.3 598.0,32.0 Q 684.7,57.1 763.9,92.7 Q 824.0,142.9 856.0,205.0 Q 862.5,272.1 855.7,339.5 Z"/>
+<path d="M 872.5,339.1 Q 861.8,410.4 846.5,486.6 Q 815.7,564.5 760.5,633.1 Q 683.5,681.7 596.1,708.1 Q 507.8,717.8 421.2,716.8 Q 336.1,705.2 255.5,680.2 Q 185.0,642.0 125.8,596.4 Q 73.0,548.3 21.9,496.3 Q -22.9,434.5 -47.5,360.9 Q -40.5,282.0 -3.4,208.1 Q 50.7,144.9 109.9,90.8 Q 172.4,42.8 244.0,3.7 Q 328.3,-19.4 421.2,-22.1 Q 515.6,-7.8 607.6,15.9 Q 696.1,45.8 776.4,85.0 Q 838.0,137.3 871.8,201.1 Q 879.4,269.9 872.5,339.1 Z"/>
+<path d="M 890.3,339.0 Q 879.2,412.4 863.5,491.2 Q 832.4,572.6 775.8,645.1 Q 695.6,696.6 603.7,723.4 Q 511.6,731.6 422.4,729.1 Q 334.9,717.4 250.5,693.4 Q 174.7,655.6 110.4,608.4 Q 54.5,556.9 2.2,501.3 Q -42.8,436.7 -67.7,361.0 Q -60.4,280.1 -21.6,204.2 Q 35.8,139.2 98.4,83.4 Q 163.4,32.7 237.1,-10.8 Q 324.7,-38.5 422.4,-43.7 Q 521.8,-28.3 617.2,-0.1 Q 706.9,34.9 787.9,77.8 Q 851.0,132.2 887.3,197.4 Q 896.8,267.8 890.3,339.0 Z"/>
+<path d="M 909.4,339.1 Q 897.7,414.8 881.0,496.1 Q 848.9,580.5 790.7,656.5 Q 707.4,710.7 611.3,738.1 Q 515.5,745.1 423.7,741.2 Q 333.8,729.8 245.4,707.1 Q 163.9,670.0 94.2,621.1 Q 35.1,565.9 -17.7,506.3 Q -62.1,438.6 -86.6,360.9 Q -79.2,278.1 -39.2,200.2 Q 20.8,133.5 86.4,75.7 Q 154.0,22.2 230.2,-25.4 Q 321.2,-57.7 423.7,-65.5 Q 528.1,-48.8 626.5,-16.2 Q 717.2,24.2 798.5,71.0 Q 863.2,127.3 902.5,193.8 Q 914.7,265.8 909.4,339.1 Z"/>
+<path d="M 929.7,339.5 Q 917.3,417.6 898.8,501.2 Q 865.0,588.2 805.0,667.1 Q 718.7,723.8 618.9,752.0 Q 519.5,758.3 425.2,753.5 Q 332.6,742.5 240.0,721.4 Q 152.6,685.1 77.2,634.5 Q 15.0,575.3 -37.7,511.1 Q -80.7,440.2 -104.3,360.5 Q -96.9,276.1 -56.5,196.3 Q 5.3,127.4 73.8,67.5 Q 144.3,11.2 223.2,-40.2 Q 317.8,-76.7 425.2,-87.0 Q 534.3,-69.2 635.7,-32.1 Q 727.0,13.7 808.3,64.4 Q 874.7,122.7 917.6,190.2 Q 933.5,263.8 929.7,339.5 Z"/>
+<path d="M 951.3,340.1 Q 937.9,420.8 916.9,506.5 Q 880.7,595.5 818.5,676.9 Q 729.6,735.9 626.5,765.3 Q 523.7,771.4 426.6,766.2 Q 331.2,755.8 234.3,736.3 Q 140.8,700.8 59.6,648.4 Q -5.5,584.9 -57.7,515.9 Q -98.4,441.5 -120.7,359.9 Q -113.5,274.0 -73.5,192.3 Q -10.7,121.0 60.4,58.6 Q 134.1,-0.3 216.2,-55.2 Q 314.6,-95.4 426.6,-108.0 Q 540.4,-89.1 644.6,-47.8 Q 736.4,3.3 817.6,58.0 Q 885.8,118.1 932.7,186.6 Q 953.0,261.9 951.3,340.1 Z"/></svg></div><div class="shell">
+<aside class="sidebar">
+<div class="logo"><span class="logo-mark">↗</span>VELVETIO.</div>
+<div class="nav-label">YOUR SPACE</div>
+<nav class="nav">
+<button class="active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+<button data-page="wardrobe"><span class="nav-icon">▧</span><span>My wardrobe</span></button>
+<button data-page="builder"><span class="nav-icon">✣</span><span>Fit builder</span></button>
+<button data-page="generator"><span class="nav-icon">✳</span><span>Style generator</span></button>
+<button data-page="calendar"><span class="nav-icon">▦</span><span>Outfit calendar</span></button>
+<button data-page="saved"><span class="nav-icon">♡</span><span>Saved fits</span></button>
+</nav>
+<div class="side-bottom">
+<div class="nav-label">SETTINGS</div><nav class="nav"><button id="resetBtn"><span class="nav-icon">↻</span><span>Reset demo</span></button></nav>
+<div class="profile"><div class="avatar" id="userAvatar">V</div><div><strong id="userName">Style curator</strong><small id="userEmail">Personal style archive</small></div></div>
+</div>
+</aside>
+<main>
+<div class="topbar"><div class="crumb" id="crumb">VELVETIO / OVERVIEW</div><div class="top-actions"><span class="pill" id="datePill"></span><button class="circle-btn" title="Add item" onclick="openModal()">＋</button></div></div>
+
+<section class="page active" id="dashboard">
+<div class="eyebrow">A STUDY IN PERSONAL STYLE</div>
+<h1 class="heading">What will you<br> <span style="color:var(--lime)">wear today?</span></h1>
+<p class="sub">A wardrobe full of possibilities. Make the fit count.</p>
+<div class="grid dashboard-grid">
+<div class="hero-card"><img src="https://images.unsplash.com/photo-152339546 아?auto=format&fit=crop&w=1400&q=85" onerror="this.src='https://cdn.hstatic.net/files/1000360022/file/ao-thun-form-rong-phoi-voi-quan-cargo_8b8c02c91ff0400b88c4bbaf3720a755.jpg'" alt="Streetwear look"><div class="hero-overlay"></div><div class="hero-content"><div class="eyebrow">FIT OF THE DAY · CURATED FOR YOU</div><h2 class="hero-title">DRESS LIKE<br><span class="hero-line-two">YOU <em>MEAN IT.</em></span></h2><p>A wardrobe, considered. A signature, discovered. Make every combination feel unmistakably yours.</p><div class="hero-actions"><button class="btn btn-primary" onclick="navigate('builder')">Build a fit ↗</button><button class="btn" onclick="navigate('generator')">Surprise me ✳</button></div></div></div>
+<div class="side-card"><div><div class="row"><span class="eyebrow">STYLE SNAPSHOT</span><span class="tag">YOUR COLLECTION</span></div><div class="weather-row" style="margin:24px 0 20px"><div class="weather-icon">☀</div><div><div class="weather-temp">24°</div><div class="sub">Demo weather · Pleasant</div></div></div><div class="sub">Today's mood: <span style="color:var(--lime)">Casual / Street</span></div></div><div><div class="row"><div><div class="stat-label">Pieces in rotation</div><div class="stat-number" id="dashCount">—</div></div><div><div class="stat-label">Saved fits</div><div class="stat-number" id="dashFits">—</div></div></div><button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="navigate('wardrobe')">Explore wardrobe →</button></div></div>
+</div>
+<div class="grid stats"><div class="stat"><div class="stat-label">Wardrobe pieces</div><div class="stat-number" id="statPieces">0</div><div class="stat-note">↑ Build your collection</div></div><div class="stat"><div class="stat-label">Saved outfits</div><div class="stat-number" id="statOutfits">0</div><div class="stat-note">Looks worth keeping</div></div><div class="stat"><div class="stat-label">Favorites</div><div class="stat-number" id="statFavs">0</div><div class="stat-note">Your go-to pieces</div></div></div>
+<div class="section"><div class="row"><div><div class="section-title">Recently added</div><div class="section-sub">Fresh pieces in your rotation</div></div><button class="btn btn-small" onclick="navigate('wardrobe')">View all →</button></div><div class="grid items-grid" id="recentGrid"></div></div>
+<div class="section"><div class="row"><div><div class="section-title">Find your aesthetic</div><div class="section-sub">Choose a mood. Build around it.</div></div></div><div class="style-strip">
+<div class="style-tile"><img src="https://i.pinimg.com/originals/ba/f1/b3/baf1b3c5b73cceacd2b924b01c72fe07.jpg"><span>STREET</span></div>
+<div class="style-tile"><img src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1698402214_5984292.jpg?v=2"><span>MINIMAL</span></div>
+<div class="style-tile"><img src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1696020613_3541164.jpg?dpr=1.0&w=480"><span>CASUAL</span></div>
+<div class="style-tile"><img src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1750415851_7927022.jpg"><span>SPORTY</span></div>
+</div></div>
+</section>
+
+<section class="page" id="wardrobe">
+<div class="page-header"><div class="eyebrow">THE COLLECTION · PRODUCT & PIN INSPO</div><h1 class="heading">My wardrobe<span style="color:var(--lime)">.</span></h1><p class="sub">Your actual pieces, now in the rotation. Every possibility.</p></div>
+<div class="wardrobe-top"><div class="filters" id="filters"></div><div class="row"><input class="search" id="search" placeholder="⌕  Search your pieces…"><button class="btn btn-primary" onclick="openModal()">＋ Add piece</button></div></div>
+<div class="grid items-grid" id="wardrobeGrid"></div>
+</section>
+
+<section class="page" id="builder">
+<div class="page-header"><div class="eyebrow">MIX. MATCH. MAKE IT YOURS.</div><h1 class="heading">Fit builder<span style="color:var(--lime)">.</span></h1><p class="sub">Put your pieces together. See the fit come to life.</p></div>
+<div class="builder-layout"><div class="builder-preview"><div class="row"><div class="preview-title">LIVE OUTFIT PREVIEW</div><span class="tag" id="builderCount">0 PIECES</span></div><div class="preview-stage" id="previewStage"><div class="preview-placeholder">YOUR<br>FIT HERE.</div></div><div class="row"><input class="search builder-name" id="outfitName" placeholder="Name this outfit…"><button class="btn btn-primary" onclick="saveBuilderOutfit()">Save fit ♡</button></div></div><div class="builder-select" id="builderSelect"></div></div>
+</section>
+
+<section class="page" id="generator">
+<div class="page-header"><div class="eyebrow">YOUR PERSONAL STYLIST</div><h1 class="heading">Make me a fit<span style="color:var(--lime)">.</span></h1><p class="sub">Tell us the vibe. We'll work with what you own.</p></div>
+<div class="generator-box"><div class="control"><label>What's the occasion?</label><select id="occasion"><option>College</option><option>Casual day out</option><option>Party</option><option>Gym</option><option>Date night</option><option>Travel</option></select></div><div class="control"><label>Choose your style</label><select id="style"><option>Streetwear</option><option>Minimal</option><option>Casual</option><option>Sporty</option><option>Smart casual</option></select></div><div class="control"><label>Weather</label><select id="weather"><option>Warm</option><option>Cool</option><option>Rainy</option></select></div><div class="control"><label>Color mood</label><select id="colorMood"><option>Any colors</option><option>Neutral tones</option><option>Dark tones</option><option>Color pop</option></select></div><div class="field full" style="grid-column:1/-1"><button class="btn btn-primary" onclick="generateFit()" style="width:100%;padding:14px">✳ Generate my outfit</button></div></div>
+<div id="generated" class="generated"></div>
+</section>
+
+<section class="page" id="calendar">
+<div class="page-header"><div class="eyebrow">MAKE IT A ROTATION</div><h1 class="heading">Outfit calendar<span style="color:var(--lime)">.</span></h1><p class="sub">Plan your looks—or remember what you wore.</p></div>
+<div class="calendar"><div class="row" style="margin-bottom:16px"><button class="btn" onclick="changeMonth(-1)">←</button><h2 id="monthTitle" style="font:600 20px 'Space Grotesk';margin:0"></h2><button class="btn" onclick="changeMonth(1)">→</button></div><div class="calendar-grid" id="calendarGrid"></div><div id="calendarDetail" class="calendar-detail"><span class="sub">Select a date to plan your fit.</span></div></div>
+</section>
+
+<section class="page" id="saved">
+<div class="page-header"><div class="eyebrow">THE KEEPERS</div><h1 class="heading">Saved fits<span style="color:var(--lime)">.</span></h1><p class="sub">Looks you want to run back.</p></div><div class="grid items-grid" id="savedGrid"></div>
+</section>
+</main>
+</div>
+<div id="modalRoot"></div>
+
+
+
+
+<script>
+// Keep any previous guest-mode local data after removing authentication.
+(function(){for(const base of ["fc_wardrobe_v2","fc_outfits","fc_calendar"]){const target=base+"__velvetio";if(localStorage.getItem(target)===null){const guest=localStorage.getItem(base+"__guest");if(guest!==null)localStorage.setItem(target,guest);}}})();
+</script>
+<script>
+const seed=[
+{id:1,name:"Vintage graphic tee",category:"Tops",color:"Black",style:"Streetwear",season:"All season",img:"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1698402214_5984292.jpg?v=2",fav:true},
+{id:2,name:"Oversized white tee",category:"Tops",color:"White",style:"Minimal",season:"Summer",img:"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1698402214_5984292.jpg?v=2"},
+{id:3,name:"Olive utility cargos",category:"Bottoms",color:"Olive",style:"Streetwear",season:"All season",img:"https://i.pinimg.com/originals/ba/f1/b3/baf1b3c5b73cceacd2b924b01c72fe07.jpg"},
+{id:4,name:"Relaxed black denim",category:"Bottoms",color:"Black",style:"Casual",season:"All season",img:"https://nex101.com/cdn/shop/files/charcoal_male_FRONT.png?v=1774186193&width=1024"},
+{id:5,name:"Retro runner sneakers",category:"Shoes",color:"White",style:"Sporty",season:"All season",img:"https://images-static.nykaa.com/media/catalog/product/8/f/8fe285c15044850188652_1.jpg?tr=w-500"},
+{id:6,name:"Classic high-tops",category:"Shoes",color:"Black",style:"Streetwear",season:"All season",img:"https://assets.ajio.com/medias/sys_master/root/20250127/dStK/6797a4640431850e0dca16a0/-1117Wx1400H-466921156-black-MODEL.jpg"},
+{id:7,name:"Denim jacket",category:"Outerwear",color:"Blue",style:"Casual",season:"Cool",img:"https://cdn.hstatic.net/files/1000360022/file/ao-thun-form-rong-phoi-voi-quan-cargo_8b8c02c91ff0400b88c4bbaf3720a755.jpg"},
+{id:8,name:"Grey hoodie",category:"Outerwear",color:"Grey",style:"Streetwear",season:"Cool",img:"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1696020613_3541164.jpg?dpr=1.0&w=480"},
+{id:9,name:"Football jersey",category:"Tops",color:"Blue",style:"Sporty",season:"All season",img:"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1750415851_7927022.jpg"},
+{id:10,name:"Canvas tote",category:"Accessories",color:"Beige",style:"Minimal",season:"All season",img:"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1713258745_8934097.jpg?v=2"},
+{id:11,name:"Silver chain",category:"Accessories",color:"Silver",style:"Streetwear",season:"All season",img:"https://image.msscdn.net/thumbnails/snap/images/2025/04/11/6e8e611ec4204caba1151c9c88cb7b07.jpg?w=780"},
+{id:12,name:"Beige relaxed chinos",category:"Bottoms",color:"Beige",style:"Smart casual",season:"All season",img:"https://i.pinimg.com/originals/ba/f1/b3/baf1b3c5b73cceacd2b924b01c72fe07.jpg"}
+];
+function dataKey(base){return base+"__velvetio"}
+let wardrobe=JSON.parse(localStorage.getItem(dataKey("fc_wardrobe_v2"))||"null")||seed;
+// User-uploaded wardrobe items: embedded images keep this HTML self-contained.
+const personalPieces=[
+{id:101,name:"Gryffindor varsity jacket",category:"Outerwear",color:"Burgundy / White",style:"Streetwear",season:"Cool",img:"https://images-static.nykaa.com/media/catalog/product/8/f/8fe285c15044850188652_1.jpg?tr=w-500",fav:true},
+{id:102,name:"Black zip jacket",category:"Outerwear",color:"Black",style:"Streetwear",season:"Cool",img:"https://images-static.nykaa.com/media/catalog/product/8/f/8fe285c15044850188652_1.jpg?tr=w-500"},
+{id:103,name:"Red & navy striped polo",category:"Tops",color:"Red / Navy",style:"Casual",season:"Cool",img:"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1696020613_3541164.jpg?dpr=1.0&w=480"},
+{id:104,name:"Black & white striped sweater",category:"Tops",color:"Black / White",style:"Casual",season:"Cool",img:"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1713258745_8934097.jpg?v=2"}
+];
+for(const p of personalPieces){if(!wardrobe.some(x=>x.id===p.id))wardrobe.push(p)}
+localStorage.setItem(dataKey("fc_wardrobe_v2"),JSON.stringify(wardrobe));
+let outfits=JSON.parse(localStorage.getItem(dataKey("fc_outfits"))||"[]");
+let calendarData=JSON.parse(localStorage.getItem(dataKey("fc_calendar"))||"{}");
+let filter="All",builder={Tops:null,Bottoms:null,Shoes:null,Outerwear:null,Accessories:null},calDate=new Date(),selectedDate=null;
+
+function persist(){const w=JSON.stringify(wardrobe),o=JSON.stringify(outfits),c=JSON.stringify(calendarData);localStorage.setItem(dataKey("fc_wardrobe_v2"),w);localStorage.setItem(dataKey("fc_outfits"),o);localStorage.setItem(dataKey("fc_calendar"),c);}
+document.getElementById("userName").textContent="Style curator";document.getElementById("userEmail").textContent="Personal style archive";document.getElementById("userAvatar").textContent="V"
+function toast(msg){let t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(page).classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("crumb").textContent="VELVETIO / "+page.toUpperCase();if(page==="wardrobe")renderWardrobe();if(page==="builder")renderBuilder();if(page==="saved")renderSaved();if(page==="calendar")renderCalendar();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+function itemCard(item){return `<article class="item-card"><div class="item-image"><img src="${item.img}" onerror="this.src='https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1698402214_5984292.jpg?v=2'"><span class="category-chip">${item.category}</span><button class="heart ${item.fav?'fav':''}" onclick="toggleFav(${item.id})">${item.fav?'♥':'♡'}</button></div><div class="item-info"><div class="item-name">${esc(item.name)}</div><div class="item-meta">${item.color} · ${item.style||"Everyday"}</div></div></article>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderDashboard(){document.getElementById("dashCount").textContent=wardrobe.length;document.getElementById("dashFits").textContent=outfits.length;document.getElementById("statPieces").textContent=wardrobe.length;document.getElementById("statOutfits").textContent=outfits.length;document.getElementById("statFavs").textContent=wardrobe.filter(x=>x.fav).length;document.getElementById("recentGrid").innerHTML=wardrobe.slice(-4).reverse().map(itemCard).join("")}
+function renderFilters(){let cats=["All","Tops","Bottoms","Shoes","Outerwear","Accessories"];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${filter===c?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("")}
+function setFilter(c){filter=c;renderWardrobe()}
+function renderWardrobe(){renderFilters();let q=(document.getElementById("search")?.value||"").toLowerCase();let list=wardrobe.filter(x=>(filter==="All"||x.category===filter)&&x.name.toLowerCase().includes(q));document.getElementById("wardrobeGrid").innerHTML=list.length?list.map(itemCard).join(""):`<div class="empty" style="grid-column:1/-1">No pieces found. Try another filter or add a piece.</div>`}
+function toggleFav(id){let x=wardrobe.find(i=>i.id===id);if(x)x.fav=!x.fav;persist();renderDashboard();renderWardrobe();renderSaved();toast(x?.fav?"Added to favorites ♡":"Removed from favorites")}
+document.getElementById("search").addEventListener("input",renderWardrobe);
+function openModal(){document.getElementById("modalRoot").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2>Add to wardrobe</h2><button class="close" onclick="closeModal()">×</button></div><form id="itemForm"><div class="form-grid"><div class="field"><label>Piece name</label><input required name="name" placeholder="e.g. Boxy graphic tee"></div><div class="field"><label>Category</label><select name="category"><option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Outerwear</option><option>Accessories</option></select></div><div class="field"><label>Color</label><select name="color"><option>Black</option><option>White</option><option>Grey</option><option>Blue</option><option>Olive</option><option>Beige</option><option>Red</option><option>Other</option></select></div><div class="field"><label>Style</label><select name="style"><option>Streetwear</option><option>Casual</option><option>Minimal</option><option>Sporty</option><option>Smart casual</option></select></div><div class="field full"><label>Photo (optional)</label><label class="upload">＋ Click to upload an image<input type="file" name="photo" accept="image/*" id="photoInput"></label><div id="photoPreview" class="sub" style="margin-top:8px"></div></div></div><div class="row" style="margin-top:18px"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit">Add piece ↗</button></div></form></div></div>`;
+let imageData="";document.getElementById("photoInput").onchange=e=>{let f=e.target.files[0];if(f){let r=new FileReader();r.onload=()=>{imageData=r.result;document.getElementById("photoPreview").innerHTML=`<img src="${imageData}" style="width:70px;height:70px;object-fit:cover;border-radius:8px">`;};r.readAsDataURL(f)}};
+document.getElementById("itemForm").onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target);wardrobe.push({id:Date.now(),name:fd.get("name"),category:fd.get("category"),color:fd.get("color"),style:fd.get("style"),season:"All season",img:imageData||"https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1698402214_5984292.jpg?v=2"});persist();closeModal();renderWardrobe();renderDashboard();toast("Piece added to your wardrobe ✦")}}
+function closeModal(){document.getElementById("modalRoot").innerHTML=""}
+function renderBuilder(){let cats=["Tops","Bottoms","Shoes","Outerwear","Accessories"];document.getElementById("builderSelect").innerHTML=cats.map(cat=>{let arr=wardrobe.filter(x=>x.category===cat);return `<div class="select-group"><div class="select-heading">${cat.toUpperCase()} <span>${arr.length} PIECES</span></div><div class="select-list">${arr.length?arr.map(x=>`<div class="select-item ${builder[cat]===x.id?'selected':''}" onclick="choosePiece('${cat}',${x.id})"><img src="${x.img}" onerror="this.src='https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1698402214_5984292.jpg?v=2'"><span>${esc(x.name)}</span></div>`).join(""):`<div class="sub">No ${cat.toLowerCase()} yet</div>`}</div></div>`}).join("");renderPreview()}
+function choosePiece(cat,id){builder[cat]=builder[cat]===id?null:id;renderBuilder()}
+function renderPreview(){let chosen=Object.entries(builder).filter(([c,id])=>id).map(([c,id])=>wardrobe.find(x=>x.id===id)).filter(Boolean);document.getElementById("builderCount").textContent=chosen.length+" PIECES";document.getElementById("previewStage").innerHTML=chosen.length?chosen.map(x=>`<img class="preview-piece" src="${x.img}" title="${esc(x.name)}">`).join(""):`<div class="preview-placeholder">YOUR<br>FIT HERE.</div>`}
+function saveBuilderOutfit(){let pieces=Object.values(builder).filter(Boolean);if(!pieces.length){toast("Select at least one piece first");return}let name=document.getElementById("outfitName").value.trim()||"Untitled fit";let outfit={id:Date.now(),name,items:pieces.map(id=>wardrobe.find(x=>x.id===id)).filter(Boolean),occasion:"Custom",date:new Date().toISOString()};outfits.unshift(outfit);persist();builder={Tops:null,Bottoms:null,Shoes:null,Outerwear:null,Accessories:null};renderBuilder();renderDashboard();toast("Fit saved to your collection ♡")}
+function generateFit(){let occ=document.getElementById("occasion").value,sty=document.getElementById("style").value,weather=document.getElementById("weather").value,color=document.getElementById("colorMood").value;let tops=wardrobe.filter(x=>x.category==="Tops"),bottoms=wardrobe.filter(x=>x.category==="Bottoms"),shoes=wardrobe.filter(x=>x.category==="Shoes");if(!tops.length||!bottoms.length){document.getElementById("generated").innerHTML=`<div class="empty">Add at least one top and one bottom to generate a fit.</div>`;return}
+const pick=a=>a[Math.floor(Math.random()*a.length)];let matches=a=>a.filter(x=>x.style===sty);let top=pick(matches(tops).length?matches(tops):tops),bottom=pick(matches(bottoms).length?matches(bottoms):bottoms),shoe=shoes.length?pick(matches(shoes).length?matches(shoes):shoes):null;let items=[top,bottom,shoe].filter(Boolean);let outfit={id:Date.now(),name:`${sty} · ${occ}`,items,occasion:occ,date:new Date().toISOString()};document.getElementById("generated").innerHTML=`<div class="row"><div><div class="eyebrow">YOUR GENERATED LOOK</div><h2 class="section-title" style="margin-top:8px">${esc(outfit.name)}</h2><div class="section-sub">${weather} weather · ${color}</div></div><button class="btn btn-primary" onclick="saveGenerated(${outfit.id})">Save this fit ♡</button></div><div class="grid items-grid" style="margin-top:16px">${items.map(itemCard).join("")}</div><div class="sub" style="margin-top:12px">Try another combination? <button class="btn btn-small" onclick="generateFit()">Generate again ↻</button></div>`;window.lastGenerated=outfit;toast("Fit generated ✳")}
+function saveGenerated(id){if(window.lastGenerated){outfits.unshift({...window.lastGenerated,id:Date.now()});persist();renderDashboard();toast("Outfit saved ♡")}}
+function outfitCard(o){return `<article class="outfit-card"><div class="outfit-img">${(o.items||[]).slice(0,3).map(x=>`<img src="${x.img}" onerror="this.style.display='none'">`).join("")}</div><div class="outfit-body"><h3>${esc(o.name)}</h3><p>${o.occasion||"Custom fit"} · ${(o.items||[]).length} pieces</p><div class="outfit-actions"><button class="btn btn-small" onclick="assignOutfit(${o.id})">Add to calendar</button><button class="btn btn-small" onclick="deleteOutfit(${o.id})">Delete</button></div></div></article>`}
+function renderSaved(){document.getElementById("savedGrid").innerHTML=outfits.length?outfits.map(outfitCard).join(""):`<div class="empty" style="grid-column:1/-1">No saved fits yet. Build one and save it to your collection.</div>`}
+function deleteOutfit(id){outfits=outfits.filter(o=>o.id!==id);persist();renderSaved();renderDashboard();toast("Outfit removed")}
+function assignOutfit(id){navigate("calendar");selectedDate=new Date();renderCalendar();let o=outfits.find(x=>x.id===id);if(o){calendarData[dateKey(selectedDate)]=o.id;persist();renderCalendar();toast("Fit added to today")}
+}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar()}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();document.getElementById("monthTitle").textContent=calDate.toLocaleDateString("en",{month:"long",year:"numeric"});let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="cal-head">${d}</div>`).join("");for(let i=0;i<first;i++)html+=`<div class="cal-day dim"></div>`;for(let d=1;d<=days;d++){let dt=new Date(y,m,d),key=dateKey(dt),oid=calendarData[key],o=outfits.find(x=>x.id===oid),today=dateKey(new Date())===key;html+=`<div class="cal-day ${today?'today':''} ${selectedDate&&dateKey(selectedDate)===key?'selected':''}" onclick="selectCalendarDate('${key}')"><div class="cal-number">${d}</div>${o?`<div class="cal-fit">${esc(o.name)}</div>`:""}</div>`}document.getElementById("calendarGrid").innerHTML=html;renderCalendarDetail()}
+function selectCalendarDate(key){selectedDate=new Date(key+"T12:00:00");renderCalendar();let date=new Date(key+"T12:00:00");document.getElementById("calendarDetail").innerHTML=`<div><strong>${date.toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"})}</strong><div class="sub">Plan a fit for this date</div></div><select id="assignSelect" class="search" style="min-width:160px"><option value="">Choose saved outfit</option>${outfits.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join("")}</select><button class="btn btn-primary" onclick="saveCalendarDate('${key}')">Assign fit</button><button class="btn" onclick="clearCalendarDate('${key}')">Clear</button>`}
+function renderCalendarDetail(){let key=selectedDate?dateKey(selectedDate):dateKey(new Date()),o=outfits.find(x=>x.id===calendarData[key]);if(o)document.getElementById("calendarDetail").innerHTML=`<div><strong>${new Date(key+"T12:00:00").toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"})}</strong><div class="sub">Planned fit: ${esc(o.name)}</div></div><button class="btn" onclick="selectCalendarDate('${key}')">Change fit</button>`}
+function saveCalendarDate(key){let val=document.getElementById("assignSelect").value;if(!val){toast("Choose an outfit first");return}calendarData[key]=Number(val);persist();renderCalendar();toast("Calendar updated ✦")}
+function clearCalendarDate(key){delete calendarData[key];persist();renderCalendar();toast("Fit cleared")}
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset demo wardrobe and saved fits?")){wardrobe=seed.map(x=>({...x}));outfits=[];calendarData={};persist();renderDashboard();renderWardrobe();renderSaved();toast("Demo reset")}}
+// Contour line interaction + scroll reveals
+(function(){
+ const scene=document.getElementById('contourScene'),progress=document.getElementById('scrollProgress');
+ document.body.classList.add('reveal-ready');let ticking=false,px=0,py=0;
+ function pointer(e){px=(e.clientX/window.innerWidth-.5)*24;py=(e.clientY/window.innerHeight-.5)*18;scene.style.setProperty('--mx',px+'px');scene.style.setProperty('--my',py+'px');}
+ window.addEventListener('pointermove',pointer,{passive:true});
+ function updateScroll(){const y=window.scrollY||0,max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight),ratio=y/max;progress.style.width=(ratio*100)+'%';scene.style.setProperty('--scroll',ratio);scene.style.transform=`translate3d(${px*.3}px,${y*.045+py*.2}px,0) rotate(${ratio*2.2}deg) scale(${1+ratio*.025})`;scene.style.opacity=Math.max(.2,.52-ratio*.18);ticking=false}
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.08});
+ function observe(){document.querySelectorAll('.section,.stat,.item-card,.style-tile').forEach(el=>{if(!el.classList.contains('is-visible'))io.observe(el)})}
+ new MutationObserver(observe).observe(document.body,{childList:true,subtree:true});observe();updateScroll();
+})();
+
+document.getElementById("datePill").textContent=new Date().toLocaleDateString("en",{weekday:"short",month:"short",day:"numeric"}).toUpperCase();
+renderDashboard();renderWardrobe();renderSaved();renderCalendar();
+</script>
+
+<style>
+/* HERO LEGIBILITY FIX — high contrast luxury ivory + navy */
+.hero-card{background:#172A43!important}
+.hero-card img{opacity:.42!important;filter:saturate(.62) brightness(.72)!important}
+.hero-overlay{background:linear-gradient(90deg,rgba(10,22,37,.96) 0%,rgba(10,22,37,.84) 58%,rgba(10,22,37,.32) 100%)!important}
+.hero-title{color:#FBF7EF!important;text-shadow:0 2px 20px rgba(0,0,0,.18)!important}
+.hero-title em{color:#E8D7BC!important;font-style:normal!important;text-shadow:none!important}
+.hero-content .eyebrow{color:#E8D7BC!important}
+.hero-content p{color:#F0E9DE!important}
+.hero-actions .btn-primary{background:#E8D7BC!important;color:#172A43!important;border-color:#E8D7BC!important}
+.hero-actions .btn-primary:hover{background:#FBF7EF!important;border-color:#FBF7EF!important}
+.hero-actions .btn:not(.btn-primary){background:rgba(251,247,239,.08)!important;color:#FBF7EF!important;border-color:rgba(251,247,239,.55)!important}
+</style>
+
+</body>
+</html>
+<style>
+/* Magari display + Railway Sans UI */
+:root{--font-display:'Magari','Bodoni Moda',serif;--font-ui:'RailwayRegular','Railway Sans',sans-serif}
+body{font-family:var(--font-ui),Arial,sans-serif}
+.logo,.heading,.hero-title,.section-title,.stat-number,.preview-placeholder,.outfit-body h3,.modal-head h2,.hero-card:after{font-family:var(--font-display),serif}
+.nav button,.btn,.item-name,.field input,.field select,.search,.select-item span,.hero-content p,.section-sub{font-family:var(--font-ui),Arial,sans-serif}
+.logo{font-size:32px;letter-spacing:.04em;font-weight:500}
+.heading,.hero-title{font-weight:500;letter-spacing:-.035em}
+.section-title{font-weight:500;letter-spacing:-.02em}
+.nav button,.btn{letter-spacing:.025em}
+</style>
+
+<style>
+/* VELVETIO — refined animated contour lines */
+.contour-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.5;will-change:transform;transition:opacity .35s ease;}
+.contour-art{position:absolute;width:min(100vw,1120px);height:min(100vh,1000px);right:-14vw;top:-5vh;overflow:visible;transform-origin:55% 48%;}
+.contour-art path{fill:none;stroke:#172A43;stroke-width:1.05;stroke-opacity:.22;vector-effect:non-scaling-stroke;}
+.contour-art path:nth-child(3n){stroke-opacity:.13;stroke-width:.8}
+.contour-art path:nth-child(5n){stroke-opacity:.27;stroke-width:1.2}
+.shell{z-index:2;position:relative;} main{z-index:2;}
+@media(max-width:760px){.contour-scene{opacity:.3}.contour-art{width:145vw;height:90vh;right:-60vw;top:0}}
+@media(prefers-reduced-motion:reduce){.contour-scene{transition:none!important}}
+</style>
+
